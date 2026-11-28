@@ -19,8 +19,10 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Prepare gallery
         run: |
-          curl --fail --location --retry 3 --output gallery.zip https://github.com/andrejtaranenko124-hub/violet-pulse-gallery/releases/download/v1.0.0/violet-pulse-github-pages.zip
+          curl --fail --location --retry 3 --output gallery.zip https://github.com/andrejtaranenko124-hub/violet-pulse-gallery/releases/download/v1.1.0/violet-pulse-contact-sheets.zip
           unzip -q gallery.zip -d site
+          test -f site/manifest.txt
+          test "$(find site/contact-sheets -type f -name '*.jpg' | wc -l)" -eq 97
           node -e 'const fs = require("fs"); const html = fs.readFileSync("site/index.html", "utf8"); const frames = JSON.parse(html.match(/^const embedded = (.*)$/m)[1]); if (frames.length !== 2243 || frames.some(f => !fs.existsSync("site/" + f.url) || !fs.existsSync("site/" + f.thumb))) process.exit(1);'
       - uses: actions/upload-pages-artifact@v3
         with:
